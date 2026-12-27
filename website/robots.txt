@@ -1,0 +1,5 @@
+# Suchmaschinen und KI-Suche (Googlebot, Bingbot, OAI-SearchBot, PerplexityBot, Claude-SearchBot) dürfen alles lesen.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.hanna-haus-renovieren.de/sitemap.xml

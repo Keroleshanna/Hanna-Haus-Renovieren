@@ -1,0 +1,7 @@
+# Zugangsdaten und Kundendaten: liegen nur auf dem Server
+mail-config.php
+renotrack-config.php
+alarm-config.php
+anfragen-speicher/
+__pycache__/
+node_modules/
