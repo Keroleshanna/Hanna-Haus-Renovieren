@@ -97,7 +97,7 @@ dialog{border:0;padding:0;background:none;max-width:96vw;max-height:94vh}dialog:
 .danke{padding-block:90px 110px}.ablauf.drei{grid-template-columns:repeat(3,minmax(0,1fr));margin:36px 0}.ablauf.drei li{background:#fff}.ablauf.drei p{font-size:17px;margin:8px 0 0}.danke p{font-size:20px;margin:20px 0 30px}
 
 .leiste{display:none}
-@media(max-width:1210px){.oben nav{display:none}.oben nav.auf{display:block;position:absolute;left:0;right:0;top:100%;background:#fff;padding:8px 20px 20px;border-bottom:var(--f) solid var(--fuge)}.oben nav.auf a{display:block;padding:15px 0;font-size:20px;border-bottom:1px solid var(--fuge)}.menu{display:block;min-height:48px;padding:8px 16px;border:0;background:var(--putz);font-weight:650;cursor:pointer}.oben .w{gap:14px}
+@media(max-width:1120px){.oben nav{display:none}.oben nav.auf{display:block;position:absolute;left:0;right:0;top:100%;background:#fff;padding:8px 20px 20px;border-bottom:var(--f) solid var(--fuge)}.oben nav.auf a{display:block;padding:15px 0;font-size:20px;border-bottom:1px solid var(--fuge)}.menu{display:block;min-height:48px;padding:8px 16px;border:0;background:var(--putz);font-weight:650;cursor:pointer}.oben .w{gap:14px}
 .angebot{grid-template-columns:1fr 1fr}.angebot .haupt{grid-row:auto}.angebot a{min-height:320px}.angebot .haupt{min-height:460px}footer .w{grid-template-columns:1fr 1fr}}
 @media(max-width:820px){body{font-size:17px}.oben .w{height:64px}.oben .tel,.oben .btn{display:none}html{scroll-padding-top:72px}
 .wand{height:auto;grid-template-columns:1.35fr 1fr;grid-template-rows:auto}.wand .t{grid-column:1/-1;grid-row:2;padding:28px 20px 32px}.wand .t p{font-size:18px;margin:14px 0 22px}.wand .t .btn{width:100%}.wand .gross{grid-row:1;grid-column:1/-1;height:44svh;min-height:300px}.wand .k{height:230px}
@@ -115,7 +115,7 @@ dialog{border:0;padding:0;background:none;max-width:96vw;max-height:94vh}dialog:
 legend:focus{outline:none}
 
 /* Ergänzungen für die echten Seiten */
-.marke{display:flex;align-items:center;gap:11px}.marke img{width:60px;height:46px;flex:none;background:none}.marke .n{display:block;white-space:nowrap;font:inherit;color:inherit;letter-spacing:inherit;margin:0}@media(max-width:820px){.marke{gap:9px}.marke img{width:52px;height:40px}}@media(max-width:350px){.marke img{width:42px;height:32px}}
+.oben .w{height:92px}html{scroll-padding-top:100px}.marke{flex:none}.marke img{width:auto;height:78px;background:none}@media(max-width:820px){.oben .w{height:78px}.marke img{height:64px}html{scroll-padding-top:86px}}
 .sterne a{text-decoration-color:#ffffff66;text-underline-offset:4px}.sterne a:hover{text-decoration-color:#fff}
 @media(max-width:820px){main.nurform~.leiste{display:none}.anfrage{padding-block:30px 60px}.anfrage fieldset{margin-top:28px}.wahl{grid-template-columns:repeat(3,minmax(0,1fr))}.wahl span{padding:10px 6px;font-size:14px;text-align:center;hyphens:manual}.schritt .vorwaerts .btn:first-child,.schritt>.btn.vorwaerts{flex:1}.schritt>.btn.vorwaerts{width:100%;margin-top:26px}}
 .wrap{max-width:860px;margin-inline:auto;padding-inline:20px}.legal{padding-block:56px 90px}.legal h1{font-size:clamp(32px,4vw,50px);overflow-wrap:anywhere;hyphens:auto}.legal h2{font-size:23px;margin:38px 0 10px}.legal p,.legal ul{margin:0 0 14px}.legal ul{list-style:disc;padding-left:22px}

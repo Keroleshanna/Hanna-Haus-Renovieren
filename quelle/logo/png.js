@@ -1,0 +1,2 @@
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch();const p=await b.newPage();
+for(const [f,o,w,h,t] of [['hell-en','logo-hell',2040,1290,1],['hell-ung','logo-hell-ung',2040,1290,1],['dunkel-en','logo-dunkel',2040,1290,1],['symbol','symbol',1024,1024,1]]){await p.setViewportSize({width:w,height:h});await p.setContent(`<style>*{margin:0}svg{display:block;width:${w}px;height:${h}px}</style>${fs.readFileSync(f+'.svg','utf8')}`);await p.screenshot({path:o+'.png',omitBackground:true})}await b.close()})()

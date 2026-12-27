@@ -1,7 +1,7 @@
 # Baut die fertigen statischen Seiten aus dem freigegebenen Entwurf (entwurf/). Aufruf im Ordner quelle: python3 bau.py
 import re,json,os,shutil,html
 from PIL import Image
-Q='entwurf/';O='../website/';B='https://www.hanna-haus-renovieren.de/';V='20261227d'
+Q='entwurf/';O='../website/';B='https://www.hanna-haus-renovieren.de/';V='20261227e'
 shutil.rmtree(O,ignore_errors=True);os.makedirs(O+'bilder/klein')
 src=open(Q+'index.html').read();js=open(Q+'app.js').read()
 # --- Projekte aus app.js lesen
@@ -62,8 +62,9 @@ def pfad(n,u): return {"@type":"BreadcrumbList","itemListElement":[{"@type":"Lis
 def faq(h):
     q=re.findall(r'<details[^>]*><summary>(.*?)</summary><p>(.*?)</p></details>',h,re.S); return {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":html.unescape(re.sub('<.*?>','',a)),"acceptedAnswer":{"@type":"Answer","text":html.unescape(re.sub('<.*?>','',b))}} for a,b in q]}
 kopf=re.search(r'<header class="oben">.*?</header>',src,re.S)[0]
-haus=Image.open('marke-haus.png').convert('RGBA');haus.resize((180,138),Image.LANCZOS).save(O+'bilder/marke-haus.webp',quality=88);GR['bilder/marke-haus.webp']=(180,138)
-kopf,n=re.subn(r'(<a class="marke"[^>]*>)(HANNA<span>.*?</span>)</a>',r'\1<img src="bilder/marke-haus.webp" alt=""><span class="n">\2</span></a>',kopf); assert n==1
+# Das Firmenlogo: gezeichnet in logo/logo.py, hier nur in die nötigen Größen gebracht
+logo=Image.open('logo/logo-hell.png').convert('RGBA');logo=logo.crop(logo.getbbox());LB=round(logo.width*220/logo.height);logo.resize((LB,220),Image.LANCZOS).save(O+'bilder/logo-hanna.webp',quality=90);GR['bilder/logo-hanna.webp']=(LB,220)
+kopf,n=re.subn(r'(<a class="marke"[^>]*>)HANNA<span>.*?</span></a>',r'\1<img src="bilder/logo-hanna.webp" alt="Hanna Haus Renovieren"></a>',kopf); assert n==1
 schluss=re.search(r'<section class="ende" id="schluss">.*?</section>',src,re.S)[0].replace('id="schluss"','id="kontakt"')
 fuss=re.search(r'<footer>.*?</footer>',src,re.S)[0]
 fuss=fuss.replace('<a href="#/projekte">Projekte</a></div>','<a href="kueche-renovieren.html">Küche renovieren</a><a href="tueren-fenster-trockenbau.html">Türen, Fenster, Trockenbau</a><a href="#/projekte">Projekte</a></div>').replace('Impressum<br>Datenschutz<br>Cookie-Einstellungen','<a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="#" class="cc-open">Cookie-Einstellungen</a>').replace('WhatsApp</a></div>',f'WhatsApp</a><a href="{GOOGLE}" target="_blank" rel="noopener">Bewertungen bei Google</a><a href="bewertung.html">Bewertung schreiben</a><a href="https://www.instagram.com/hannas_haus_renovieren/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61597318401140" target="_blank" rel="noopener">Facebook</a></div>')
@@ -188,18 +189,16 @@ def og(k,n,fy):
     i=Image.open(Q+f'img/{k}.webp').convert('RGB'); w=1200;i=i.resize((w,int(i.height*w/i.width)),Image.LANCZOS);y=int((i.height-630)*fy);i.crop((0,y,w,y+630)).save(O+'bilder/'+n,quality=84)
 for p in P: og(p['bilder'][0][0],'vorschau-'+SL[p['id']]+'.jpg',.5)
 og('b2','vorschau-bad.jpg',.62);og('f9','vorschau-boden.jpg',.5)
-# Eine Marke für alles: marke-logo.png ist das Logo mit Namen, marke-haus.png das Haus allein. In klein steht immer nur das Haus.
-logo=Image.open('marke-logo.png').convert('RGBA')
-def symbol(g,bild_,anteil,grund=None):
-    b=round(g*anteil);h=round(b*bild_.height/bild_.width);x=Image.new('RGBA',(g,g),grund or (255,255,255,0));y=bild_.resize((b,h),Image.LANCZOS);x.alpha_composite(y,((g-b)//2,(g-h)//2));return x if grund is None else x.convert('RGB')
-klein=[symbol(g,haus,.98) for g in(16,32,48)];klein[-1].save(O+'favicon.ico',sizes=[(16,16),(32,32),(48,48)],append_images=klein[:-1])
-symbol(192,haus,.92).save(O+'bilder/symbol-192.png',optimize=True)
-# Startbildschirm: weißer Grund und Rand, weil Handys die Ecken abrunden. Google blendet einen Kreis darüber.
-for g in(180,512): symbol(g,haus,.78,'white').save(O+f'bilder/symbol-{g}.png',optimize=True)
-symbol(512,haus,.66,'white').save(O+'bilder/symbol-maske-512.png',optimize=True)
+# Kleine Symbole zeigen nur Dach und H, weil das ganze Logo dort nicht mehr lesbar ist
+zeichen=Image.open('logo/symbol.png').convert('RGB');ROT=zeichen.getpixel((2,2))
+def symbol(g,bild_,anteil=1,grund=ROT):
+    b=round(g*anteil);h=round(b*bild_.height/bild_.width);x=Image.new('RGB',(g,g),grund);y=bild_.resize((b,h),Image.LANCZOS);x.paste(y,((g-b)//2,(g-h)//2),y if y.mode=='RGBA' else None);return x
+klein=[symbol(g,zeichen) for g in(16,32,48)];klein[-1].save(O+'favicon.ico',sizes=[(16,16),(32,32),(48,48)],append_images=klein[:-1])
+for g in(180,192,512): symbol(g,zeichen).save(O+f'bilder/symbol-{g}.png',optimize=True)
+symbol(512,zeichen,.86).save(O+'bilder/symbol-maske-512.png',optimize=True) # Rand, weil Android einen Kreis ausschneidet
 symbol(512,logo,.92,'white').save(O+'bilder/logo-512.png',optimize=True)
 # Die alten Adressen bleiben, weil Google und Browser sie noch gespeichert haben
-symbol(48,haus,.96,'white').save(O+'bilder/logo-48.png',optimize=True);shutil.copy(O+'bilder/symbol-180.png',O+'bilder/logo-180.png')
+symbol(48,zeichen).save(O+'bilder/logo-48.png',optimize=True);shutil.copy(O+'bilder/symbol-180.png',O+'bilder/logo-180.png')
 json.dump({"name":"Hanna Haus Renovieren","short_name":"Hanna Haus","start_url":"./","display":"browser","background_color":"#ffffff","theme_color":"#14294a","icons":[{"src":"bilder/symbol-192.png","sizes":"192x192","type":"image/png"},{"src":"bilder/symbol-512.png","sizes":"512x512","type":"image/png"},{"src":"bilder/symbol-maske-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},open(O+'manifest.json','w'),ensure_ascii=False,indent=1)
 shutil.copy(Q+'archivo.woff2',O)
 open(O+'robots.txt','w').write('# Suchmaschinen und KI-Suche (Googlebot, Bingbot, OAI-SearchBot, PerplexityBot, Claude-SearchBot) dürfen alles lesen.\nUser-agent: *\nAllow: /\n\nSitemap: '+B+'sitemap.xml\n')
@@ -209,10 +208,9 @@ shutil.copy('consent.js',O)
 for f in os.listdir('php'): open(O+f,'w').write(open('php/'+f).read().replace('{V}',V))
 # --- Stil
 c=open(Q+'style.css').read()
-assert c.count('@media(max-width:1120px)')==1;c=c.replace('@media(max-width:1120px)','@media(max-width:1210px)') # mit dem Haus braucht die Kopfzeile mehr Platz
 c+='''
 /* Ergänzungen für die echten Seiten */
-.marke{display:flex;align-items:center;gap:11px}.marke img{width:60px;height:46px;flex:none;background:none}.marke .n{display:block;white-space:nowrap;font:inherit;color:inherit;letter-spacing:inherit;margin:0}@media(max-width:820px){.marke{gap:9px}.marke img{width:52px;height:40px}}@media(max-width:350px){.marke img{width:42px;height:32px}}
+.oben .w{height:92px}html{scroll-padding-top:100px}.marke{flex:none}.marke img{width:auto;height:78px;background:none}@media(max-width:820px){.oben .w{height:78px}.marke img{height:64px}html{scroll-padding-top:86px}}
 .sterne a{text-decoration-color:#ffffff66;text-underline-offset:4px}.sterne a:hover{text-decoration-color:#fff}
 @media(max-width:820px){main.nurform~.leiste{display:none}.anfrage{padding-block:30px 60px}.anfrage fieldset{margin-top:28px}.wahl{grid-template-columns:repeat(3,minmax(0,1fr))}.wahl span{padding:10px 6px;font-size:14px;text-align:center;hyphens:manual}.schritt .vorwaerts .btn:first-child,.schritt>.btn.vorwaerts{flex:1}.schritt>.btn.vorwaerts{width:100%;margin-top:26px}}
 .wrap{max-width:860px;margin-inline:auto;padding-inline:20px}.legal{padding-block:56px 90px}.legal h1{font-size:clamp(32px,4vw,50px);overflow-wrap:anywhere;hyphens:auto}.legal h2{font-size:23px;margin:38px 0 10px}.legal p,.legal ul{margin:0 0 14px}.legal ul{list-style:disc;padding-left:22px}
