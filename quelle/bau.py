@@ -1,7 +1,7 @@
 # Baut die fertigen statischen Seiten aus dem freigegebenen Entwurf (entwurf/). Aufruf im Ordner quelle: python3 bau.py
 import re,json,os,shutil,html
 from PIL import Image
-Q='entwurf/';O='../website/';B='https://www.hanna-haus-renovieren.de/';V='20261227b'
+Q='entwurf/';O='../website/';B='https://www.hanna-haus-renovieren.de/';V='20261227c'
 shutil.rmtree(O,ignore_errors=True);os.makedirs(O+'bilder/klein')
 src=open(Q+'index.html').read();js=open(Q+'app.js').read()
 # --- Projekte aus app.js lesen
