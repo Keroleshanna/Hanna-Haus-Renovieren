@@ -43,6 +43,13 @@ hoch)
   for f in anfrage-lib.php anfrage.php anfrage-nachsenden.php; do leg "$f"; done
   for f in "${ALLE[@]}"; do case "$f" in *.html) leg "$f";; esac; done
   if ! grep -q "ErrorDocument 404" "$WEB/.htaccess" 2>/dev/null; then printf '\nErrorDocument 404 /404.html\n' >> "$WEB/.htaccess"; echo "OK Fehlerseite 404 eingetragen"; fi
+  # Ohne www auf mit www leiten. Antwortet die Website danach nicht normal, wird die Änderung sofort zurückgenommen.
+  if ! grep -q "ohne www auf mit www" "$WEB/.htaccess"; then
+    cp -p "$WEB/.htaccess" "$T/htaccess-alt"
+    printf '\n# ohne www auf mit www\nRewriteEngine On\nRewriteCond %%{HTTP_HOST} ^hanna-haus-renovieren\\.de$ [NC]\nRewriteRule ^(.*)$ https://www.hanna-haus-renovieren.de/$1 [R=301,L]\n' >> "$WEB/.htaccess"
+    sleep 2; W1=$(curl -s -o /dev/null -m 20 -w '%{http_code}' "https://www.hanna-haus-renovieren.de/?t=$$" || true); W2=$(curl -s -o /dev/null -m 20 -w '%{http_code} %{redirect_url}' "https://hanna-haus-renovieren.de/anfrage.html?t=$$" || true)
+    if [ "$W1" = 200 ]; then echo "OK Umleitung auf www: $W1, $W2"; else cat "$T/htaccess-alt" > "$WEB/.htaccess"; echo "HINWEIS: Umleitung zurückgenommen, Antwort war $W1"; fi
+  fi
   F=0; for f in "${ALLE[@]}"; do cmp -s "$N/$f" "$WEB/$f" || { echo "FEHLER: $f weicht ab"; F=1; }; done
   [ "$VOR" = "$(summen)" ] && echo "OK geschützte Dateien unverändert" || { echo "FEHLER: geschützte Dateien verändert"; F=1; }
   [ $F = 0 ] && echo "OK veröffentlicht: ${#ALLE[@]} Dateien, Stand $C"
