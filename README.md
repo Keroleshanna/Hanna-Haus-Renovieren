@@ -38,8 +38,6 @@ Diese Dateien gibt es nur auf dem Server. Nicht löschen, nicht überschreiben, 
 - `googlea6079b7788d19939.html` (Google-Bestätigung)
 - `img/` (alte Bilder, von außen verlinkt)
 
-**Vor der Veröffentlichung offen:** `quelle/recht/datenschutz.html` ist noch als Entwurf gekennzeichnet. Der gelb markierte Punkt muss entschieden und der Hinweis entfernt werden.
-
 Danach prüfen: jede alte Adresse öffnet sich, eine unbekannte Adresse zeigt `404.html` mit Status 404, eine Testanfrage kommt per E-Mail und in RenoTrack an.
 
 ## Von Hand aktuell halten
