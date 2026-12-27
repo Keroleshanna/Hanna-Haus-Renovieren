@@ -38,7 +38,7 @@ hoch)
   fi
   # Erst Bilder, Stile und Skripte, dann PHP und Seiten dicht hintereinander. Jede Datei wird erst fertig geschrieben und dann umbenannt.
   leg(){ install -D -m 644 "$N/$1" "$WEB/$1.neu"; mv -f "$WEB/$1.neu" "$WEB/$1"; }
-  mapfile -t ALLE < <(cd "$N"; find . -type f | sed 's|^\./||' | sort)
+  (cd "$N"; find . -type f | sed 's|^\./||' | sort) > "$T/liste"; mapfile -t ALLE < "$T/liste" # kein <(…): der Cron bei Hostinger hat kein /dev/fd
   for f in "${ALLE[@]}"; do case "$f" in *.php|*.html) ;; *) leg "$f";; esac; done
   for f in anfrage-lib.php anfrage.php anfrage-nachsenden.php; do leg "$f"; done
   for f in "${ALLE[@]}"; do case "$f" in *.html) leg "$f";; esac; done
