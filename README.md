@@ -7,6 +7,7 @@ Quelle und fertige Seiten von www.hanna-haus-renovieren.de.
 | `quelle/` | Hier wird geändert: Entwurf, Texte, Stile, Skripte, Rechtstexte, PHP |
 | `website/` | Fertige Website, von `bau.py` erzeugt. Nicht von Hand ändern |
 | `tests/` | Prüfungen |
+| `werkzeuge/` | Veröffentlichen auf dem Server |
 
 ## Bauen
 
@@ -29,6 +30,8 @@ CHROME=/pfad/zu/chrome node tests/lokaltest.js website neu php <Arbeitsordner> <
 ## Veröffentlichen
 
 Zuerst den Stand auf dem Server sichern. Dann den Inhalt von `website/` hochladen; HTML und PHP immer zusammen.
+
+Das macht `werkzeuge/veroeffentlichen.sh` auf dem Server, über einen vorübergehenden Cron-Job bei Hostinger: zuerst `sichern`, dann `hoch <Commit>`. `zurueck` spielt die letzte Sicherung ein. Den Cron-Job danach löschen.
 
 Diese Dateien gibt es nur auf dem Server. Nicht löschen, nicht überschreiben, nie hier einchecken:
 
