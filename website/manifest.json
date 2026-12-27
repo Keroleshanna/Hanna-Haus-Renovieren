@@ -1,0 +1,26 @@
+{
+ "name": "Hanna Haus Renovieren",
+ "short_name": "Hanna Haus",
+ "start_url": "./",
+ "display": "browser",
+ "background_color": "#ffffff",
+ "theme_color": "#14294a",
+ "icons": [
+  {
+   "src": "bilder/symbol-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "bilder/symbol-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "bilder/symbol-maske-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
