@@ -176,8 +176,8 @@ if ($ergebnis === 'gespeichert') {
 }
 echo '<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">'
    . ($ergebnis === 'gespeichert' && $neu ? nummer_meta($leadId, $art, false) : '')
-   . '<title>' . $h . '</title><link rel="stylesheet" href="style.css?v=20261227e"><main class="wrap" style="max-width:680px;padding-top:60px"><h1 style="font-size:28px">' . $h . '</h1><p>' . $t . '</p><p><a class="btn" href="./">Zur Startseite</a></p>'
-   . ($ergebnis === 'gespeichert' ? '<p style="font-size:14px"><a href="datenschutz.html">Datenschutz</a> · <a href="#" class="cc-open">Cookie-Einstellungen</a></p></main><script src="consent.js?v=20261227e"></script></html>' : '</main></html>');
+   . '<title>' . $h . '</title><link rel="stylesheet" href="style.css?v=20261227f"><main class="wrap" style="max-width:680px;padding-top:60px"><h1 style="font-size:28px">' . $h . '</h1><p>' . $t . '</p><p><a class="btn" href="./">Zur Startseite</a></p>'
+   . ($ergebnis === 'gespeichert' ? '<p style="font-size:14px"><a href="datenschutz.html">Datenschutz</a> · <a href="#" class="cc-open">Cookie-Einstellungen</a></p></main><script src="consent.js?v=20261227f"></script></html>' : '</main></html>');
 if ($ergebnis === 'gespeichert') {
     // Besucher hat seine Antwort schon. Jetzt uns selbst Bescheid geben, ohne Kundendaten.
     if (function_exists('fastcgi_finish_request')) fastcgi_finish_request();
